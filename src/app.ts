@@ -1,11 +1,14 @@
 import express, { Express } from "express";
 
-// Initialize Express application
+// import the item routes from the new routes file
+import itemRoutes from "./api/v1/routes/itemRoutes";
+
 const app: Express = express();
 
-// Define a route
-app.get("/", (req, res) => {
-    res.send("Hello, World!");
-});
+app.use(express.json());
 
+// Route handler for items
+app.use("/api/v1", itemRoutes);
+
+// Export the app
 export default app;
